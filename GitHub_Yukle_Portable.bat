@@ -34,8 +34,8 @@ echo 3. Git ayarlari yapiliyor...
 "%GITPATH%\git.exe" config --global user.email "%username%@users.noreply.github.com"
 
 :: Repo URL'si
-set REPO_URL=https://github.com/emrglr96/deneme.git
-set REPO_URL_CREDS=https://%username%:%token%@github.com/emrglr96/deneme.git
+set REPO_URL=https://github.com/emrglr96/kalite_kontrol.git
+set REPO_URL_CREDS=https://%username%:%token%@github.com/emrglr96/kalite_kontrol.git
 
 :: Git repository oluştur
 echo.
@@ -78,6 +78,7 @@ echo 7. Ilk commit olusturuluyor...
 :: Remote ekle
 echo.
 echo 8. Remote repository ekleniyor...
+"%GITPATH%\git.exe" remote remove origin 2>nul
 "%GITPATH%\git.exe" remote add origin "%REPO_URL_CREDS%"
 
 :: Push yap
@@ -94,7 +95,7 @@ echo.
 echo Islem tamamlandi!
 echo.
 echo Reponuzu su adreste gorebilirsiniz:
-echo https://github.com/emrglr96/deneme
+echo https://github.com/emrglr96/kalite_kontrol
 echo.
 echo Streamlit Cloud'a deploy etmek icin su adrese gidin:
 echo https://share.streamlit.io/
