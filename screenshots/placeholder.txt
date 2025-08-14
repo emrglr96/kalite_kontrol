@@ -1,0 +1,2 @@
+Bu klasör uygulama ekran görüntüleri için yer tutucudur.
+Uygulamayı deploy ettikten sonra gerçek ekran görüntüleri ile değiştirebilirsiniz.

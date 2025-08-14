@@ -1,12 +1,17 @@
-# Servis hesabı anahtar dosyası (gizli bilgiler içerir)
+# Gizli dosyalar
 service_account.json
-
-# Streamlit yerel cache ve config dosyaları
 .streamlit/secrets.toml
+
+# Python
+*.pyc
 __pycache__/
 *.py[cod]
 *$py.class
+.env
+venv/
+ENV/
+env/
 
-# Sistem dosyaları
+# Sistem dosyalari
 .DS_Store
 Thumbs.db

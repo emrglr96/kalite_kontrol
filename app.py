@@ -184,6 +184,7 @@ def connect_to_gsheet():
     try:
         # Önce Streamlit Cloud secrets kontrolü yap
         if 'gcp_service_account' in st.secrets:
+            st.success("Streamlit Cloud servis hesabı bulundu!")
             creds = Credentials.from_service_account_info(
                 st.secrets["gcp_service_account"],
                 scopes=["https://www.googleapis.com/auth/spreadsheets"]
@@ -193,7 +194,7 @@ def connect_to_gsheet():
             credentials_file = "service_account.json"
             
             if not os.path.exists(credentials_file):
-                st.error(f"{credentials_file} bulunamadı. Lütfen Google Cloud Console'dan indirdiğiniz servis hesabı anahtarını bu dosya adıyla kaydedin.")
+                st.warning(f"{credentials_file} bulunamadı. Google Sheets entegrasyonu çalışmayacak. Lütfen Google Cloud Console'dan indirdiğiniz servis hesabı anahtarını bu dosya adıyla kaydedin veya Streamlit Cloud'da secret olarak tanımlayın.")
                 return None
             
             creds = Credentials.from_service_account_file(
@@ -554,6 +555,14 @@ def finish_batch():
 
 # --- Ana Uygulama ---
 def main():
+    # GitHub bilgisi göster
+    st.markdown("""
+    <div style="position: fixed; bottom: 10px; right: 10px; z-index: 1000; opacity: 0.7;">
+    <a href="https://github.com/emrglr96/kalite_kontrol" target="_blank" style="text-decoration: none; color: #9aa4c3; font-size: 12px;">
+    GitHub Repo</a>
+    </div>
+    """, unsafe_allow_html=True)
+    
     # Sidebar göster
     show_sidebar()
     
